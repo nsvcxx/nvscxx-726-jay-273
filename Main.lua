@@ -1,4 +1,4 @@
--- GitHub: main.lua (Standalone - Versão Ultra Otimizada e Corrigida V3.0 FINAL)
+-- GitHub: main.lua (Standalone - Versão Ultra Otimizada e Corrigida V3.1 FINAL - TRUNCAMENTOS RESOLVIDOS)
 -- Sistema Unificado Nevasca te infectou V2.0 (Aimbot, Triggerbot, HBE, ESP Tricolor e Spinbot)
 -- Versão com Keybinds Totalmente Configuráveis
 
@@ -265,10 +265,11 @@ function InterfaceBuilder.CriarMenu(LocalPlayer, COR_LIGADO, COR_DESLIGADO)
 	TextoInformativoRodape.BackgroundTransparency = 1
 	TextoInformativoRodape.Parent = Painel
 
+	-- [CORREÇÃO TRUNCAMENTO 1] Retorno COMPLETO com todos os 16 elementos
 	return Painel, BotaoAimbot, BotaoTrigger, BotaoTeamCheck, BotaoESP, BotaoSpinbot, InputAlvo, InputFOV, InputForca, InputReacao, InputReacaoTrigger, InputHBE, BotaoConfAimbot, BotaoConfTrigger, BotaoConfESP, BotaoConfSpinbot
 end
 
--- [CORREÇÃO 1] Inicializa a interface interna com os parâmetros CORRETOS
+-- [CORREÇÃO TRUNCAMENTO 2] Inicializa a interface interna com TODOS os 16 parâmetros
 local Painel, BotaoAimbot, BotaoTrigger, BotaoTeamCheck, BotaoESP, BotaoSpinbot, InputAlvo, InputFOV, InputForca, InputReacao, InputReacaoTrigger, InputHBE, BotaoConfAimbot, BotaoConfTrigger, BotaoConfESP, BotaoConfSpinbot = InterfaceBuilder.CriarMenu(LocalPlayer, LIGADO, DESLIGADO)
 
 -- Identificação robusta e otimizada de membros do personagem
@@ -650,7 +651,10 @@ conectarESP()
 
 -- Função do multiplicador de hitbox (HBE) otimizada para evitar atualizações redundantes
 local function rodarHBE()
-	local m = config.hbeAtivo and config.tamanhoHBE or 1.0
+	-- [MELHORIA] Verificação antecipada para não processar quando desligado
+	if not config.hbeAtivo then return end
+	
+	local m = config.tamanhoHBE
 	local tFin = 2.0 * m
 	if tFin < 0.01 then tFin = 0.01 end 
 	
@@ -751,3 +755,16 @@ end))
 registrarConexao(BotaoSpinbot.MouseButton1Click:Connect(altSpinbot))
 registrarConexao(BotaoAimbot.MouseButton1Click:Connect(altAimbot))
 registrarConexao(BotaoTrigger.MouseButton1Click:Connect(altTrigger))
+
+-- ====================================================================
+-- FINALIZAÇÃO DO SCRIPT (V3.1)
+-- ====================================================================
+print("✅ Script HvH V3.1 CARREGADO COM SUCESSO - Todos os truncamentos foram corrigidos!")
+print("📋 Controles:")
+print("  - Menu: Tecla '-' (Minus)")
+print("  - Aimbot: Tecla 'L' (Configurável)")
+print("  - Triggerbot: Tecla 'K' (Configurável)")
+print("  - ESP: Tecla 'O' (Configurável)")
+print("  - Spinbot: Tecla 'P' (Configurável)")
+print("  - Mouse Aimbot: M5 (Configurável)")
+print("  - Mouse Triggerbot: M4 (Configurável)")
